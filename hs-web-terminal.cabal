@@ -1,0 +1,87 @@
+cabal-version:      3.0
+name:               hs-web-terminal
+version:            0.2.0.0
+synopsis:           Web shell: a terminal in the browser, backed by a pty on the server
+description:
+  A small Warp server that spawns a command (by default a shell) attached to a
+  pseudo terminal and bridges it to an xterm.js terminal in the browser over a
+  single WebSocket. See OVERVIEW.md for how it fits together.
+homepage:           https://github.com/jhrcek/hs-web-terminal
+license:            BSD-3-Clause
+license-file:       LICENSE
+author:             Jan Hrček
+maintainer:         jan.hrcek@email.cz
+copyright:          2026 Jan Hrček
+category:           Web, Shell, Terminal
+build-type:         Simple
+tested-with:        GHC ==9.12.4
+extra-doc-files:
+  OVERVIEW.md
+  README.md
+extra-source-files:
+  static/index.html
+  static/wesh.css
+  static/wesh.js
+
+common warnings
+  ghc-options:
+    -Wall -Wcompat -Widentities -Wincomplete-record-updates
+    -Wincomplete-uni-patterns -Wpartial-fields -Wredundant-constraints
+    -Wunused-packages
+
+library
+  import:           warnings
+  hs-source-dirs:   src
+  exposed-modules:
+    Wesh.Server
+    Wesh.Session
+  build-depends:
+    , aeson           >=2.2   && <2.4
+    , async           >=2.2   && <2.3
+    , base            >=4.18  && <5
+    , bytestring      >=0.11  && <0.13
+    , containers      >=0.6   && <0.9
+    , http-types      >=0.12  && <0.13
+    , posix-pty       >=0.2.2 && <0.3
+    , process         >=1.6   && <1.7
+    , text            >=2.0   && <2.2
+    , unix            >=2.8   && <2.9
+    , wai             >=3.2   && <3.3
+    , wai-app-static  >=3.1   && <3.3
+    , wai-websockets  >=3.0   && <3.1
+    , websockets      >=0.13  && <0.14
+  default-language: GHC2021
+
+executable wesh
+  import:           warnings
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  ghc-options:      -threaded -rtsopts "-with-rtsopts=-N"
+  build-depends:
+    , base
+    , bytestring
+    , hs-web-terminal
+    , optparse-applicative  >=0.18 && <0.20
+    , warp                  >=3.3  && <3.5
+  default-language: GHC2021
+
+test-suite tests
+  import:           warnings
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   tests
+  main-is:          Main.hs
+  ghc-options:      -threaded -rtsopts "-with-rtsopts=-N"
+  build-depends:
+    , aeson
+    , base
+    , bytestring
+    , hspec       >=2.10 && <2.12
+    , hs-web-terminal
+    , unix
+    , warp
+    , websockets
+  default-language: GHC2021
+
+source-repository head
+  type:     git
+  location: https://github.com/jhrcek/hs-web-terminal
