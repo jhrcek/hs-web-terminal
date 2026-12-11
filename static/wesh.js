@@ -9,7 +9,7 @@
   "use strict";
 
   const container = document.getElementById("terminal");
-  const term = new Terminal({ cursorBlink: true });
+  const term = new Terminal({ cursorBlink: true, scrollback: 100 });
   const fitAddon = new FitAddon.FitAddon();
   term.loadAddon(fitAddon);
   term.open(container);
